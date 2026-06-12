@@ -6,6 +6,8 @@ backend/target/
 frontend/.next/
 frontend/node_modules/
 frontend/tsconfig.tsbuildinfo
+frontend-static/node_modules/
+frontend-static/dist/
 __pycache__/
 .pytest_cache/
 
