@@ -1,0 +1,24 @@
+# Local secrets
+backend/src/main/resources/db.properties
+
+# Build outputs and caches
+backend/target/
+frontend/.next/
+frontend/node_modules/
+frontend/tsconfig.tsbuildinfo
+__pycache__/
+.pytest_cache/
+
+# Runtime-generated assets
+frontend/public/uploads/
+backend/frontend/
+scripts/admin-login-check.png
+
+# Local IDE / OS files
+.idea/
+gsdcomplexdemo.iml
+.DS_Store
+
+# Local Claude Code state
+.claude/settings.local.json
+.claude/worktrees/

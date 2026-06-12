@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Variant C · Admin Article Management</title>
+  <style>
+    :root { --bg:#f6f8fb; --panel:#fff; --soft:#eef3f8; --line:#d8e1eb; --text:#111827; --muted:#6b7280; --accent:#2563eb; --draft:#a16207; --shadow:0 12px 24px rgba(15,23,42,.06); }
+    *{box-sizing:border-box} body{margin:0;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:var(--bg);color:var(--text)}
+    .page{padding:24px;display:grid;gap:24px}.hero{display:flex;justify-content:space-between;align-items:flex-end}.hero h1{margin:0;font-size:30px}.hero p{margin:8px 0 0;color:var(--muted)}
+    .actions{display:flex;gap:12px}.btn{padding:11px 16px;border-radius:12px;border:1px solid var(--line);background:#fff;font-weight:600}.btn.primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+    .columns{display:grid;grid-template-columns:320px minmax(0,1fr);gap:24px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow)}
+    .panel h2{margin:0;font-size:18px}.panel-head{padding:18px 20px;border-bottom:1px solid #edf2f7}.panel-body{padding:18px 20px}.stack{display:grid;gap:14px}
+    .article-card{padding:16px;border:1px solid #ecf1f5;border-radius:16px;background:#fbfdff}.article-card.active{border-color:#bfd4ff;box-shadow:0 0 0 3px rgba(37,99,235,.08)}
+    .article-card h3{margin:0 0 8px;font-size:16px}.meta{font-size:13px;color:var(--muted);display:flex;flex-wrap:wrap;gap:8px 12px}.status{display:inline-flex;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:700}.published{background:#eaf7ef;color:#177245}.draft{background:#fff5df;color:var(--draft)}
+    .editor{display:grid;gap:16px}.field{display:grid;gap:8px}.field label{font-size:13px;color:var(--muted);font-weight:600}.field input,.field textarea{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:12px}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}.markdown{min-height:360px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;line-height:1.6}
+    .image-tools{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}.tile{padding:14px;border-radius:14px;background:var(--soft);border:1px solid #dce5ee;font-size:14px;color:var(--muted)}
+    .footer{display:flex;justify-content:space-between;align-items:center;gap:12px}.footer .left,.footer .right{display:flex;gap:12px}
+  </style>
+</head>
+<body>
+  <main class="page">
+    <section class="hero">
+      <div>
+        <h1>后台文章管理</h1>
+        <p>管理文章内容、草稿状态、Markdown 编辑和图片插入。</p>
+      </div>
+      <div class="actions"><button class="btn">站点配置</button><button class="btn">自定义链接</button><button class="btn primary">新建文章</button></div>
+    </section>
+
+    <section class="columns">
+      <aside class="panel">
+        <div class="panel-head"><h2>文章列表</h2></div>
+        <div class="panel-body stack">
+          <div class="article-card active">
+            <h3>Markdown 渲染能力展示</h3>
+            <div class="meta"><span class="status published">已发布</span><span>MySQL</span><span>2026-05-12 21:00</span></div>
+          </div>
+          <div class="article-card">
+            <h3>MySQL 索引学习笔记</h3>
+            <div class="meta"><span class="status published">已发布</span><span>MySQL</span><span>2026-05-11 18:22</span></div>
+          </div>
+          <div class="article-card">
+            <h3>草稿：数据建模草图</h3>
+            <div class="meta"><span class="status draft">草稿</span><span>未分类</span><span>2026-05-12 19:43</span></div>
+          </div>
+        </div>
+      </aside>
+
+      <section class="panel">
+        <div class="panel-head"><h2>文章编辑器</h2></div>
+        <div class="panel-body editor">
+          <div class="grid2">
+            <div class="field"><label>标题</label><input value="Markdown 渲染能力展示" /></div>
+            <div class="field"><label>状态</label><input value="已发布 / 可切换为草稿" /></div>
+          </div>
+          <div class="field"><label>描述</label><textarea rows="3">专门用于验证详情页中的表格、任务列表、代码块、引用和锚点标题渲染。</textarea></div>
+          <div class="grid2"><div class="field"><label>分类</label><input value="MySQL" /></div><div class="field"><label>标签</label><input value="Markdown, 渲染, 技术博客" /></div></div>
+          <div class="field"><label>Markdown 正文</label><textarea class="markdown"># Markdown 渲染能力展示
+
+## 二级标题锚点
+
+这里是 Markdown 正文……</textarea></div>
+          <div class="image-tools">
+            <div class="tile">上传图片</div>
+            <div class="tile">选择已上传图片</div>
+            <div class="tile">粘贴图片链接</div>
+          </div>
+          <div class="footer"><div class="left"><button class="btn">删除</button></div><div class="right"><button class="btn">保存草稿</button><button class="btn primary">发布文章</button></div></div>
+        </div>
+      </section>
+    </section>
+  </main>
+</body>
+</html>

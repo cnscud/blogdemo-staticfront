@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>数据库版本博客 - 文章详情原型</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #d8e0ea;
+      --accent: #2563eb;
+      --accent-soft: #dbeafe;
+      --content-max: 1200px;
+      --nav-max: 1200px;
+      --radius: 18px;
+      --shadow: 0 12px 32px rgba(15, 23, 42, 0.06);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--text);
+      background: linear-gradient(180deg, #f8fafc 0%, #f3f6fb 100%);
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .hero-nav-wrap {
+      position: relative;
+      overflow: hidden;
+      background-image:
+        linear-gradient(180deg, rgba(8, 15, 28, 0.52), rgba(8, 15, 28, 0.4)),
+        url("https://blog.cnscud.com/images/bg-m.jpg");
+      background-size: cover;
+      background-position: center center;
+      background-repeat: no-repeat;
+    }
+
+    .nav {
+      max-width: var(--nav-max);
+      margin: 0 auto;
+      height: 74px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 24px;
+      gap: 20px;
+      position: relative;
+      z-index: 1;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .brand {
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: #f8fafc;
+      text-shadow: 0 6px 20px rgba(15, 23, 42, 0.22);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .nav-link {
+      font-size: 15px;
+      font-weight: 600;
+      color: rgba(241, 245, 249, 0.88);
+      padding: 10px 14px;
+      border-radius: 999px;
+      transition: .18s ease;
+    }
+
+    .nav-link.active {
+      color: #ffffff;
+      background: rgba(255, 255, 255, 0.18);
+    }
+
+    .nav-link:hover {
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+    }
+
+    .nav-link.external::after {
+      content: " ↗";
+      font-size: 13px;
+    }
+
+    .hero-detail {
+      max-width: var(--content-max);
+      margin: 0 auto;
+      padding: 34px 24px 30px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-detail-title {
+      margin: 0;
+      font-size: 34px;
+      line-height: 1.14;
+      letter-spacing: -0.035em;
+      color: #ffffff;
+      text-shadow: 0 10px 26px rgba(15, 23, 42, 0.28);
+      text-wrap: balance;
+    }
+
+    .hero-detail-description {
+      margin-top: 16px;
+      color: rgba(241, 245, 249, 0.92);
+      font-size: 16px;
+      line-height: 1.8;
+      text-shadow: 0 6px 18px rgba(15, 23, 42, 0.2);
+    }
+
+    .hero-detail-meta {
+      margin-top: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+      color: rgba(226, 232, 240, 0.82);
+      font-size: 14px;
+      text-shadow: 0 6px 18px rgba(15, 23, 42, 0.2);
+    }
+
+    .hero-detail-meta span {
+      position: relative;
+    }
+
+    .hero-detail-meta span:not(:last-child)::after {
+      content: "·";
+      margin-left: 18px;
+      color: rgba(226, 232, 240, 0.42);
+    }
+
+    .page {
+      max-width: var(--content-max);
+      margin: 0 auto;
+      padding: 34px 24px 72px;
+    }
+
+    .crumb {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--muted);
+      font-size: 14px;
+      margin-bottom: 22px;
+    }
+
+    .article {
+      background: var(--surface);
+      border: 1px solid rgba(216, 224, 234, 0.9);
+      border-radius: 24px;
+      box-shadow: var(--shadow);
+      padding: 34px;
+    }
+
+    .article h1 {
+      margin: 0;
+      font-size: 34px;
+      line-height: 1.18;
+      letter-spacing: -0.03em;
+    }
+
+    .meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 16px;
+      margin-top: 18px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .summary {
+      margin-top: 18px;
+      padding: 18px 20px;
+      background: #f8fafc;
+      border: 1px solid rgba(216, 224, 234, 0.85);
+      border-radius: 16px;
+      color: var(--muted);
+      line-height: 1.75;
+      font-size: 15px;
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 20px;
+    }
+
+    .tag {
+      font-size: 13px;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 7px 10px;
+      border-radius: 999px;
+    }
+
+    .content {
+      margin-top: 34px;
+      color: var(--text);
+      line-height: 1.95;
+      font-size: 18px;
+    }
+
+    .content h2 {
+      margin: 34px 0 12px;
+      font-size: 24px;
+      line-height: 1.25;
+    }
+
+    .content p { margin: 0 0 18px; }
+
+    .content pre {
+      margin: 22px 0;
+      padding: 18px 20px;
+      border-radius: 16px;
+      background: #0f172a;
+      color: #e2e8f0;
+      overflow: auto;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    .content blockquote {
+      margin: 22px 0;
+      padding: 4px 0 4px 18px;
+      border-left: 4px solid var(--accent);
+      color: var(--muted);
+    }
+
+    .nav-cards {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      margin-top: 28px;
+    }
+
+    .nav-card {
+      border: 1px solid rgba(216, 224, 234, 0.9);
+      border-radius: 18px;
+      background: #fbfdff;
+      padding: 18px;
+      min-height: 96px;
+    }
+
+    .nav-card small {
+      display: block;
+      color: var(--muted);
+      font-size: 13px;
+      margin-bottom: 8px;
+    }
+
+    .nav-card strong {
+      display: block;
+      line-height: 1.5;
+      font-size: 16px;
+    }
+
+    .footer {
+      background: #f4f7fb;
+    }
+
+    .footer-inner {
+      max-width: var(--nav-max);
+      margin: 0 auto;
+      padding: 22px 24px 28px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px 24px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    @media (max-width: 720px) {
+      .nav {
+        height: auto;
+        padding: 18px 16px;
+        align-items: flex-start;
+        flex-direction: column;
+      }
+      .hero-detail {
+        padding: 28px 16px 24px;
+      }
+      .hero-detail-title {
+        font-size: 28px;
+      }
+      .hero-detail-description {
+        font-size: 15px;
+        line-height: 1.75;
+      }
+      .page {
+        padding: 28px 16px 48px;
+      }
+      .article {
+        padding: 24px;
+      }
+      .content {
+        font-size: 16px;
+      }
+      .nav-cards {
+        grid-template-columns: 1fr;
+      }
+      .footer-inner {
+        padding: 20px 16px 24px;
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="hero-nav-wrap">
+    <nav class="nav">
+      <a class="brand" href="homepage-prototype.html">数据库版本博客</a>
+      <div class="nav-links">
+        <a class="nav-link" href="homepage-prototype.html">首页</a>
+        <a class="nav-link active" href="#">关于网站</a>
+        <a class="nav-link external" href="#">GitHub</a>
+        <a class="nav-link external" href="#">RSS</a>
+      </div>
+    </nav>
+
+    <div class="hero-detail">
+      <h1 class="hero-detail-title">MySQL 索引选择中的几个真实误区</h1>
+      <p class="hero-detail-description">
+        当数据表从几万增长到百万级之后，很多“看起来合理”的索引组合会开始失效。这篇文章尝试从查询计划、回表成本和排序路径三个角度，把常见误区拆开讲清楚。
+      </p>
+      <div class="hero-detail-meta">
+        <span>作者：Yunfei</span>
+        <span>发布时间：2026-05-10 13:22</span>
+        <span>阅读次数：128</span>
+      </div>
+    </div>
+  </div>
+
+  <main class="page">
+    <div class="crumb">
+      <a href="homepage-prototype.html">首页</a>
+      <span>/</span>
+      <span>文章详情原型</span>
+    </div>
+
+    <article class="article">
+      <h1>MySQL 索引选择中的几个真实误区</h1>
+
+      <div class="meta">
+        <span>作者：Yunfei</span>
+        <span>发布时间：2026-05-10 13:22</span>
+        <span>阅读次数：128</span>
+        <span>分类：MySQL</span>
+      </div>
+
+      <div class="summary">
+        这是一篇详情页原型中的概述区。它用来承接首页列表里的摘要信息，并帮助读者在真正进入正文前快速建立文章上下文。
+      </div>
+
+      <div class="tag-row">
+        <span class="tag">MySQL</span>
+        <span class="tag">索引</span>
+        <span class="tag">性能优化</span>
+      </div>
+
+      <section class="content">
+        <p>
+          在实际项目里，很多索引设计错误并不是“不懂索引”，而是把经验法则直接照搬到不同数据分布、不同过滤条件和不同排序场景里。结果往往是 explain 看起来“有索引可用”，但线上性能仍然很差。
+        </p>
+
+        <h2>误区一：只要命中索引就一定快</h2>
+        <p>
+          命中索引只是执行计划的一部分。索引选择、回表成本、范围扫描大小、排序方式以及 where 条件组合，都会影响最终性能。如果索引列选择不当，数据库仍然可能走一条“理论可用、实际上昂贵”的路径。
+        </p>
+
+        <blockquote>
+          一个好的索引，不只是“存在”，而是要和查询模式、排序方式以及数据分布一起看。
+        </blockquote>
+
+        <h2>误区二：分页天然适合 offset</h2>
+        <p>
+          对博客首页这种公开列表页来说，前几页通常问题不大，但随着 offset 增大，数据库会不断跳过前面已经扫描过的记录，整体成本会持续上升。这个问题在文章越来越多时会变得明显。
+        </p>
+
+        <pre><code>select id, title, published_at
+from post
+where published_at is not null
+order by published_at desc
+limit 15 offset 300;
+</code></pre>
+
+        <p>
+          如果后续业务规模继续增长，就需要考虑更稳的分页方式。但在首版博客里，上一页/下一页仍然是足够且可理解的用户体验。
+        </p>
+
+        <h2>误区三：索引一多就一定更保险</h2>
+        <p>
+          过多索引会带来写入放大、维护成本上升，以及优化器选择更复杂的问题。对于内容型博客，最重要的是明确公共查询路径，而不是对每个字段都先加索引“图个安心”。
+        </p>
+      </section>
+
+      <div class="nav-cards">
+        <a class="nav-card" href="#">
+          <small>上一篇</small>
+          <strong>从事务隔离级别到锁等待：一次排查记录</strong>
+        </a>
+        <a class="nav-card" href="#">
+          <small>下一篇</small>
+          <strong>为什么有些分页查询越写越慢</strong>
+        </a>
+      </div>
+    </article>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div>© 2026 数据库版本博客 · All rights reserved.</div>
+      <div>总访问次数：12,481</div>
+      <div>备案信息占位：粤 ICP 备 XXXXXXX 号</div>
+    </div>
+  </footer>
+</body>
+</html>

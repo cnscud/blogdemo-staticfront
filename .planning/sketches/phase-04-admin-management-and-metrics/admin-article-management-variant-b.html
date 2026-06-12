@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Variant B · Admin Article Management</title>
+  <style>
+    :root { --bg:#f8fafc; --panel:#fff; --line:#d9e3ee; --text:#0f172a; --muted:#64748b; --accent:#2563eb; --draft:#b7791f; --shadow:0 16px 28px rgba(15,23,42,.05); }
+    *{box-sizing:border-box} body{margin:0;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:var(--bg);color:var(--text)}
+    .shell{min-height:100vh;display:grid;grid-template-rows:64px 1fr}.topbar{display:flex;align-items:center;justify-content:space-between;padding:0 24px;background:#fff;border-bottom:1px solid var(--line)}
+    .title{font-size:20px;font-weight:700}.top-actions{display:flex;gap:12px}.btn{border:1px solid var(--line);background:#fff;border-radius:12px;padding:10px 14px;font-weight:600}.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+    .layout{display:grid;grid-template-columns:1fr 420px;gap:24px;padding:24px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow)}
+    .panel-head{padding:18px 20px;border-bottom:1px solid #eef2f7;display:flex;justify-content:space-between;align-items:center}.panel-head h2{margin:0;font-size:18px}.panel-body{padding:20px}
+    .tabs{display:flex;gap:10px}.tab{padding:9px 12px;border-radius:999px;background:#eef4ff;color:#3964b4;font-weight:600;font-size:13px}.tab.muted{background:#f8fafc;color:#64748b}
+    .filters{display:grid;grid-template-columns:1.3fr 180px 180px;gap:12px;margin-bottom:16px}.filters input,.filters select,.form input,.form textarea{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:#fff}
+    table{width:100%;border-collapse:collapse} th,td{padding:14px 10px;border-bottom:1px solid #eef2f7;text-align:left;vertical-align:top;font-size:14px} th{color:var(--muted);font-weight:600}
+    .status{display:inline-flex;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:700}.status.published{background:#eaf7ef;color:#177245}.status.draft{background:#fff3dc;color:var(--draft)}
+    .meta{color:var(--muted);font-size:13px}.row-actions{display:flex;gap:10px;font-size:13px;font-weight:600;color:var(--accent)} .row-actions .danger{color:#b42318}
+    .form{display:grid;gap:14px}.split{display:grid;grid-template-columns:1fr 1fr;gap:12px}.form label{display:block;font-size:13px;font-weight:600;color:var(--muted);margin-bottom:8px}.editor{min-height:360px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;line-height:1.6}
+    .helper{padding:14px 16px;border-radius:14px;background:#f8fafc;border:1px dashed #cdd8e3;color:var(--muted);font-size:14px}.footer-actions{display:flex;justify-content:space-between;gap:12px}.footer-actions .left,.footer-actions .right{display:flex;gap:12px}
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <div class="title">博客后台 / 文章管理</div>
+      <div class="top-actions"><button class="btn">站点配置</button><button class="btn">自定义链接</button><button class="btn primary">新建文章</button></div>
+    </header>
+
+    <div class="layout">
+      <section class="panel">
+        <div class="panel-head"><h2>文章列表</h2><div class="tabs"><span class="tab">全部</span><span class="tab muted">草稿</span><span class="tab muted">已发布</span></div></div>
+        <div class="panel-body">
+          <div class="filters"><input placeholder="搜索标题、描述或 slug" /><select><option>全部分类</option></select><select><option>按更新时间排序</option></select></div>
+          <table>
+            <thead><tr><th>标题</th><th>状态</th><th>分类</th><th>更新时间</th><th>操作</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Markdown 渲染能力展示</strong><div class="meta">3 个标签 · markdown-rendering-showcase</div></td><td><span class="status published">已发布</span></td><td>MySQL</td><td>2026-05-12 21:00</td><td><div class="row-actions"><span>编辑</span><span class="danger">删除</span></div></td></tr>
+              <tr><td><strong>MySQL 索引学习笔记</strong><div class="meta">2 个标签 · mysql-index-notes</div></td><td><span class="status published">已发布</span></td><td>MySQL</td><td>2026-05-11 18:22</td><td><div class="row-actions"><span>编辑</span><span class="danger">删除</span></div></td></tr>
+              <tr><td><strong>草稿：数据建模草图</strong><div class="meta">未发布 · draft-schema</div></td><td><span class="status draft">草稿</span></td><td>未分类</td><td>2026-05-12 19:43</td><td><div class="row-actions"><span>编辑</span><span class="danger">删除</span></div></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head"><h2>编辑文章</h2><span class="status draft">草稿</span></div>
+        <div class="panel-body form">
+          <div><label>标题</label><input value="草稿：数据建模草图" /></div>
+          <div><label>描述</label><textarea rows="3">这里先记录站点配置、分类和阅读数设计的草图。</textarea></div>
+          <div class="split"><div><label>分类</label><input value="数据库设计" /></div><div><label>标签</label><input value="草稿, 建模" /></div></div>
+          <div><label>Markdown 正文</label><textarea class="editor"># 草稿：数据建模草图
+
+- 这里是正文
+- 草稿状态在编辑页决定
+- 图片可以上传或插入链接</textarea></div>
+          <div class="helper">图片资源：上传新图片 / 从已上传图片中选择 / 粘贴图片链接。</div>
+          <div class="footer-actions"><div class="left"><button class="btn">预览</button></div><div class="right"><button class="btn">保存草稿</button><button class="btn primary">发布</button></div></div>
+        </div>
+      </section>
+    </div>
+  </div>
+</body>
+</html>

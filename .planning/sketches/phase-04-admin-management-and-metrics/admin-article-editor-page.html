@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Article Editor · Phase 4 Sketch</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --panel: #ffffff;
+      --panel-soft: #f1f5f9;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #d7e0ea;
+      --accent: #2563eb;
+      --draft: #b7791f;
+      --danger: #b42318;
+      --shadow: 0 16px 32px rgba(15, 23, 42, 0.06);
+      --radius: 18px;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; background: var(--bg); color: var(--text); }
+    a { color: inherit; text-decoration: none; }
+    .shell { min-height: 100vh; display: grid; grid-template-columns: 240px minmax(0, 1fr); }
+    .sidebar { background: #f8fbff; border-right: 1px solid var(--border); padding: 24px 18px; }
+    .brand { font-size: 20px; font-weight: 700; margin-bottom: 24px; }
+    .nav { display: grid; gap: 8px; }
+    .nav a { padding: 12px 14px; border-radius: 12px; color: var(--muted); font-weight: 600; }
+    .nav a.active { background: #e8f0ff; color: var(--accent); }
+    .content { padding: 24px; display: grid; gap: 24px; }
+    .topbar { display: flex; justify-content: space-between; align-items: flex-start; }
+    .topbar h1 { margin: 0; font-size: 28px; }
+    .topbar p { margin: 8px 0 0; color: var(--muted); }
+    .actions { display: flex; gap: 12px; }
+    .btn { border: 1px solid var(--border); background: #fff; color: var(--text); padding: 12px 16px; border-radius: 12px; font-weight: 600; }
+    .btn.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .btn.draft { background: #fff8e8; color: #8c6111; border-color: #f0d79c; }
+    .layout { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 24px; }
+    .card { background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); }
+    .card-head { padding: 18px 20px 0; }
+    .card-head h2 { margin: 0; font-size: 20px; }
+    .card-body { padding: 20px; }
+    .field { display: grid; gap: 8px; margin-bottom: 16px; }
+    .field label { font-size: 13px; color: var(--muted); font-weight: 600; }
+    .field input, .field textarea, .field select { width: 100%; padding: 12px 14px; border: 1px solid var(--border); border-radius: 12px; background: #fff; }
+    .field textarea.editor { min-height: 420px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; line-height: 1.6; resize: vertical; }
+    .split { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .helper-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 16px; }
+    .helper-tile { padding: 16px; border-radius: 14px; background: var(--panel-soft); color: var(--muted); font-size: 14px; border: 1px solid #dde6f0; }
+    .status-box { padding: 16px; border-radius: 14px; background: #fff8e8; border: 1px solid #f1d89a; color: #8c6111; font-size: 14px; }
+    .side-list { display: grid; gap: 14px; }
+    .side-item { padding: 14px; border: 1px solid #edf2f7; border-radius: 14px; background: #fbfdff; }
+    .side-item strong { display: block; margin-bottom: 6px; }
+    .meta { font-size: 13px; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <div class="brand">博客后台</div>
+      <nav class="nav">
+        <a href="#" class="active">文章管理</a>
+        <a href="#">站点配置</a>
+        <a href="#">自定义链接</a>
+        <a href="#">图片资源</a>
+      </nav>
+    </aside>
+
+    <main class="content">
+      <section class="topbar">
+        <div>
+          <h1>编辑文章</h1>
+          <p>Markdown 纯文本为主，状态在编辑页里决定；图片支持上传、选图或粘贴链接。</p>
+        </div>
+        <div class="actions">
+          <button class="btn">返回列表</button>
+          <button class="btn draft">保存草稿</button>
+          <button class="btn primary">发布文章</button>
+        </div>
+      </section>
+
+      <section class="layout">
+        <article class="card">
+          <div class="card-head"><h2>正文与元信息</h2></div>
+          <div class="card-body">
+            <div class="field"><label>标题</label><input value="Markdown 渲染能力展示" /></div>
+            <div class="field"><label>描述</label><textarea rows="3">专门用于验证详情页中的表格、任务列表、代码块、引用和锚点标题渲染。</textarea></div>
+            <div class="split">
+              <div class="field"><label>分类</label><input value="MySQL" /></div>
+              <div class="field"><label>标签</label><input value="Markdown, 渲染, 技术博客" /></div>
+            </div>
+            <div class="field"><label>Markdown 正文</label><textarea class="editor"># Markdown 渲染能力展示
+
+## 二级标题锚点
+
+这里是正文。
+
+- 可以直接写 Markdown
+- 可以插入图片链接
+- 也可以从图片资源里选择并插入</textarea></div>
+            <div class="helper-row">
+              <div class="helper-tile">上传图片：上传后获得可插入资源</div>
+              <div class="helper-tile">选择图片：从已上传图片中选取并插入</div>
+              <div class="helper-tile">粘贴链接：手工粘贴已有图片链接</div>
+            </div>
+          </div>
+        </article>
+
+        <aside class="card">
+          <div class="card-head"><h2>发布与侧栏设置</h2></div>
+          <div class="card-body">
+            <div class="status-box">当前状态：草稿。发布后文章将进入前台列表与详情页。</div>
+            <div class="field" style="margin-top:16px;"><label>作者</label><input value="Yunfei" /></div>
+            <div class="field"><label>发布时间</label><input value="2026-05-12 21:00" /></div>
+            <div class="field"><label>预览链接</label><input value="/posts/markdown-rendering-showcase" /></div>
+            <div class="field"><label>最近编辑记录</label>
+              <div class="side-list">
+                <div class="side-item"><strong>刚刚保存了草稿</strong><div class="meta">2026-05-12 21:05</div></div>
+                <div class="side-item"><strong>上次发布于公开站点</strong><div class="meta">2026-05-12 18:10</div></div>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

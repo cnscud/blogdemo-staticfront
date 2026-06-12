@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Article List · Phase 4 Sketch</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --panel: #ffffff;
+      --panel-soft: #f1f5f9;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #d7e0ea;
+      --accent: #2563eb;
+      --draft: #b7791f;
+      --danger: #b42318;
+      --shadow: 0 16px 32px rgba(15, 23, 42, 0.06);
+      --radius: 18px;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; background: var(--bg); color: var(--text); }
+    a { color: inherit; text-decoration: none; }
+    .shell { min-height: 100vh; display: grid; grid-template-columns: 240px minmax(0, 1fr); }
+    .sidebar { background: #f8fbff; border-right: 1px solid var(--border); padding: 24px 18px; }
+    .brand { font-size: 20px; font-weight: 700; margin-bottom: 24px; }
+    .nav { display: grid; gap: 8px; }
+    .nav a { padding: 12px 14px; border-radius: 12px; color: var(--muted); font-weight: 600; }
+    .nav a.active { background: #e8f0ff; color: var(--accent); }
+    .content { padding: 24px; display: grid; gap: 24px; }
+    .topbar { display: flex; justify-content: space-between; align-items: center; }
+    .topbar h1 { margin: 0; font-size: 28px; }
+    .topbar p { margin: 8px 0 0; color: var(--muted); }
+    .button-primary { border: 0; background: var(--accent); color: #fff; padding: 12px 18px; border-radius: 12px; font-weight: 700; }
+    .button-secondary { border: 1px solid var(--border); background: #fff; color: var(--text); padding: 12px 16px; border-radius: 12px; font-weight: 600; }
+    .card { background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); }
+    .card-head { padding: 20px 22px 0; display: flex; justify-content: space-between; align-items: center; }
+    .card-head h2 { margin: 0; font-size: 20px; }
+    .card-body { padding: 20px 22px 22px; }
+    .toolbar { display: grid; grid-template-columns: 1.2fr 180px 180px 180px; gap: 12px; margin-bottom: 18px; }
+    .toolbar input, .toolbar select { width: 100%; padding: 12px 14px; border: 1px solid var(--border); border-radius: 12px; background: #fff; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { text-align: left; padding: 14px 10px; border-bottom: 1px solid #edf2f7; font-size: 14px; vertical-align: top; }
+    th { color: var(--muted); font-weight: 600; }
+    .status { display: inline-flex; padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; }
+    .status.published { background: #e8f5ef; color: #137333; }
+    .status.draft { background: #fff4d8; color: var(--draft); }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+    .tag { background: #eef4ff; color: #315a9f; padding: 4px 8px; border-radius: 999px; font-size: 12px; }
+    .slug { color: var(--muted); font-size: 13px; margin-top: 4px; }
+    .row-actions { display: flex; gap: 10px; font-size: 13px; font-weight: 600; }
+    .row-actions .edit { color: var(--accent); }
+    .row-actions .delete { color: var(--danger); }
+    .empty-note { margin-top: 16px; padding: 14px 16px; border-radius: 14px; background: var(--panel-soft); color: var(--muted); font-size: 14px; }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <div class="brand">博客后台</div>
+      <nav class="nav">
+        <a href="#" class="active">文章管理</a>
+        <a href="#">站点配置</a>
+        <a href="#">自定义链接</a>
+        <a href="#">图片资源</a>
+      </nav>
+    </aside>
+
+    <main class="content">
+      <section class="topbar">
+        <div>
+          <h1>文章管理</h1>
+          <p>管理文章列表、状态、分类与标签，编辑页中决定草稿或发布。</p>
+        </div>
+        <div style="display:flex; gap:12px;">
+          <button class="button-secondary">站点配置</button>
+          <button class="button-primary">新建文章</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-head">
+          <h2>文章列表</h2>
+          <button class="button-secondary">导出视图</button>
+        </div>
+        <div class="card-body">
+          <div class="toolbar">
+            <input placeholder="搜索标题 / slug / 描述" />
+            <select><option>全部状态</option><option>草稿</option><option>已发布</option></select>
+            <select><option>全部分类</option><option>MySQL</option><option>未分类</option></select>
+            <select><option>按更新时间排序</option><option>按发布时间排序</option></select>
+          </div>
+
+          <table>
+            <thead>
+              <tr>
+                <th>标题</th>
+                <th>状态</th>
+                <th>分类 / 标签</th>
+                <th>更新时间</th>
+                <th>操作</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>
+                  <strong>Markdown 渲染能力展示</strong>
+                  <div class="slug">markdown-rendering-showcase</div>
+                </td>
+                <td><span class="status published">已发布</span></td>
+                <td>MySQL</td>
+                <td>2026-05-12 21:00</td>
+                <td><div class="row-actions"><span class="edit">编辑</span><span class="delete">删除</span></div></td>
+              </tr>
+              <tr>
+                <td>
+                  <strong>站点配置草稿说明</strong>
+                  <div class="slug">site-settings-notes</div>
+                </td>
+                <td><span class="status draft">草稿</span></td>
+                <td>未分类</td>
+                <td>2026-05-12 20:14</td>
+                <td><div class="row-actions"><span class="edit">编辑</span><span class="delete">删除</span></div></td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div class="empty-note">首版不把 About 选择和批量导入塞进文章列表主流程，列表页专注管理入口和状态感知。</div>
+        </div>
+      </section>
+    </main>
+  </div>
+</body>
+</html>
