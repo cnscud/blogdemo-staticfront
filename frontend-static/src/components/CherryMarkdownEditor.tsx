@@ -17,6 +17,10 @@ type CherryInstance = {
   setValue: (value: string) => void;
   getMarkdown: () => string;
   destroy: () => void;
+  insert?: (content: string, isSelect?: boolean, anchor?: [number, number] | false, focus?: boolean) => void;
+  editor?: {
+    replaceSelection?: (text: string) => void;
+  };
 };
 
 declare global {
@@ -49,6 +53,25 @@ async function uploadImageToMarkdown(file: File) {
   };
 }
 
+function buildImageMarkdown(url: string, alt: string) {
+  return `![${alt}](${url})\n\n`;
+}
+
+function tryInsertMarkdown(instance: CherryInstance | null, markdown: string) {
+  if (!instance) {
+    return false;
+  }
+  if (typeof instance.insert === 'function') {
+    instance.insert(markdown, false, false, true);
+    return true;
+  }
+  if (typeof instance.editor?.replaceSelection === 'function') {
+    instance.editor.replaceSelection(markdown);
+    return true;
+  }
+  return false;
+}
+
 function notifyUploadFailure(error: unknown) {
   console.error('Cherry image upload failed:', error);
   if (typeof window !== 'undefined') {
@@ -56,10 +79,11 @@ function notifyUploadFailure(error: unknown) {
   }
 }
 
-function createFileUploadHandler() {
+function createFileUploadHandler(editorRef: React.RefObject<CherryInstance | null>) {
   return (file: File, callback: (url: string, params?: Record<string, unknown>) => void) => {
     void uploadImageToMarkdown(file)
       .then(({ url, alt }) => {
+        tryInsertMarkdown(editorRef.current, buildImageMarkdown(url, alt));
         callback(url, { name: alt });
       })
       .catch((error) => {
@@ -68,16 +92,18 @@ function createFileUploadHandler() {
   };
 }
 
-function createFileUploadMultiHandler() {
+function createFileUploadMultiHandler(editorRef: React.RefObject<CherryInstance | null>) {
   return (files: File[], callback: (items: Array<{ url: string; params?: Record<string, unknown> }>) => void) => {
     void Promise.allSettled(files.map((file) => uploadImageToMarkdown(file)))
       .then((results) => {
         const successItems = results
           .filter((result): result is PromiseFulfilledResult<{ url: string; alt: string }> => result.status === 'fulfilled')
-          .map(({ value }) => ({ url: value.url, params: { name: value.alt } }));
+          .map(({ value }) => ({ url: value.url, params: { name: value.alt }, alt: value.alt }));
 
         if (successItems.length > 0) {
-          callback(successItems);
+          const markdown = successItems.map((item) => buildImageMarkdown(item.url, item.alt)).join('');
+          tryInsertMarkdown(editorRef.current, markdown);
+          callback(successItems.map(({ url, params }) => ({ url, params })));
         }
 
         if (results.some((result) => result.status === 'rejected')) {
@@ -87,8 +113,42 @@ function createFileUploadMultiHandler() {
   };
 }
 
-const fileUpload = createFileUploadHandler();
-const fileUploadMulti = createFileUploadMultiHandler();
+function createUploadHandlers(editorRef: React.RefObject<CherryInstance | null>) {
+  return {
+    fileUpload: createFileUploadHandler(editorRef),
+    fileUploadMulti: createFileUploadMultiHandler(editorRef),
+  };
+}
+
+const noopUploadHandlers = {
+  fileUpload: (() => undefined) as ReturnType<typeof createFileUploadHandler>,
+  fileUploadMulti: (() => undefined) as ReturnType<typeof createFileUploadMultiHandler>,
+};
+
+function getUploadHandlers(editorRef: React.RefObject<CherryInstance | null>) {
+  return editorRef.current ? createUploadHandlers(editorRef) : noopUploadHandlers;
+}
+
+function normalizeUploadedImageSpacing(value: string) {
+  return normalizeMarkdown(value).replace(/(!\[[^\]]*\]\([^\)]+\))(?!\n)(?=\S)/g, '$1\n\n');
+}
+
+function createChangeBridge() {
+  return {
+    onAfterChange(instance: CherryInstance | null, value: string) {
+      if (!instance) {
+        return value;
+      }
+      const currentMarkdown = instance.getMarkdown();
+      const normalized = normalizeUploadedImageSpacing(currentMarkdown);
+      if (normalized !== currentMarkdown) {
+        instance.setValue(normalized);
+        return normalized;
+      }
+      return currentMarkdown;
+    },
+  };
+}
 
 function loadStyle() {
   const styleId = 'cherry-editor-style';
@@ -169,7 +229,13 @@ function ensureCherryResources() {
   return cherryResourcePromise;
 }
 
-function createCherryOptions(rootId: string, value: string, onChange?: (value: string) => void) {
+function createCherryOptions(
+  rootId: string,
+  value: string,
+  uploadHandlers: ReturnType<typeof getUploadHandlers>,
+  changeBridge: ReturnType<typeof createChangeBridge>,
+  onChange?: (value: string) => void,
+) {
   let instance: CherryInstance | null = null;
 
   return {
@@ -182,11 +248,12 @@ function createCherryOptions(rootId: string, value: string, onChange?: (value: s
       toolbars: {
         toolbar: ['bold', 'italic', 'strikethrough', '|', 'header', 'list', 'code', 'link', 'image', 'togglePreview'],
       },
-      fileUpload,
+      fileUpload: uploadHandlers.fileUpload,
       callback: {
-        fileUploadMulti,
+        fileUploadMulti: uploadHandlers.fileUploadMulti,
         afterChange: () => {
-          onChange?.(instance?.getMarkdown() ?? value);
+          const nextMarkdown = changeBridge.onAfterChange(instance, value);
+          onChange?.(nextMarkdown);
         },
       },
     },
@@ -210,7 +277,16 @@ export const CherryMarkdownEditor = forwardRef<CherryMarkdownEditorHandle, Cherr
   const editorRef = useRef<CherryInstance | null>(null);
   const latestValueRef = useRef(value);
   const latestOnChangeRef = useRef(onChange);
+  const uploadHandlersRef = useRef<ReturnType<typeof getUploadHandlers> | null>(null);
+  const changeBridgeRef = useRef<ReturnType<typeof createChangeBridge> | null>(null);
   const [resourceError, setResourceError] = useState(false);
+
+  if (!uploadHandlersRef.current) {
+    uploadHandlersRef.current = getUploadHandlers(editorRef);
+  }
+  if (!changeBridgeRef.current) {
+    changeBridgeRef.current = createChangeBridge();
+  }
 
   latestValueRef.current = value;
   latestOnChangeRef.current = onChange;
@@ -237,9 +313,15 @@ export const CherryMarkdownEditor = forwardRef<CherryMarkdownEditorHandle, Cherr
         setResourceError(false);
 
         if (!editorRef.current) {
-          const binding = createCherryOptions(runtimeId, latestValueRef.current, (markdown) => {
-            latestOnChangeRef.current?.(markdown);
-          });
+          const binding = createCherryOptions(
+            runtimeId,
+            latestValueRef.current,
+            uploadHandlersRef.current!,
+            changeBridgeRef.current!,
+            (markdown) => {
+              latestOnChangeRef.current?.(markdown);
+            },
+          );
           const instance = new window.Cherry(binding.options);
           binding.bind(instance);
           editorRef.current = instance;
