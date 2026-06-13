@@ -156,6 +156,7 @@
 | 2026-06-12 23:xx:xx CST | 构建 admin 登录链路时 `logout` 未在静态前端 auth API 中导出 | 1 | 补齐 `frontend-static/src/lib/api/auth.ts` 的 `logout()` 导出后重新构建 |
 | 2026-06-13 00:57:24 CST | `npm run build` 误在项目根目录执行，导致找不到 `package.json` | 1 | 切换到 `frontend-static/` 目录后重新执行构建 |
 | 2026-06-13 14:xx:xx CST | `git add` 在 `frontend-static/` 子目录执行，导致项目根路径的文件匹配失败 | 1 | 切回项目根目录后重新执行 `git add` |
+| 2026-06-13 17:15:10 CST | 恢复 Cherry 上传行为后，`npm run build` 又误在项目根目录执行 | 1 | 切回 `frontend-static/` 目录后重新构建 |
 
 ## 错误日志
 | 时间戳 | 错误 | 尝试次数 | 解决方案 |

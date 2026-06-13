@@ -31,10 +31,6 @@ function normalizeMarkdown(value: string) {
   return value.replace(/\r\n/g, '\n');
 }
 
-function normalizeUploadedImageSpacing(value: string) {
-  return normalizeMarkdown(value).replace(/(!\[[^\]]*\]\([^\)]+\))(?!\n)(?=\S)/g, '$1\n\n');
-}
-
 function imageAlt(file: File) {
   const name = file.name.replace(/\.[^.]+$/, '').trim();
   const sanitized = name
@@ -60,19 +56,11 @@ function notifyUploadFailure(error: unknown) {
   }
 }
 
-function buildImageParams(alt: string) {
-  return {
-    name: alt,
-    before: '\n\n',
-    after: '\n\n',
-  };
-}
-
 function createFileUploadHandler() {
   return (file: File, callback: (url: string, params?: Record<string, unknown>) => void) => {
     void uploadImageToMarkdown(file)
       .then(({ url, alt }) => {
-        callback(url, buildImageParams(alt));
+        callback(url, { name: alt });
       })
       .catch((error) => {
         notifyUploadFailure(error);
@@ -86,7 +74,7 @@ function createFileUploadMultiHandler() {
       .then((results) => {
         const successItems = results
           .filter((result): result is PromiseFulfilledResult<{ url: string; alt: string }> => result.status === 'fulfilled')
-          .map(({ value }) => ({ url: value.url, params: buildImageParams(value.alt) }));
+          .map(({ value }) => ({ url: value.url, params: { name: value.alt } }));
 
         if (successItems.length > 0) {
           callback(successItems);
@@ -198,18 +186,7 @@ function createCherryOptions(rootId: string, value: string, onChange?: (value: s
       callback: {
         fileUploadMulti,
         afterChange: () => {
-          if (!instance) {
-            onChange?.(value);
-            return;
-          }
-          const currentMarkdown = instance.getMarkdown();
-          const normalized = normalizeUploadedImageSpacing(currentMarkdown);
-          if (normalized !== currentMarkdown) {
-            instance.setValue(normalized);
-            onChange?.(normalized);
-            return;
-          }
-          onChange?.(currentMarkdown);
+          onChange?.(instance?.getMarkdown() ?? value);
         },
       },
     },
