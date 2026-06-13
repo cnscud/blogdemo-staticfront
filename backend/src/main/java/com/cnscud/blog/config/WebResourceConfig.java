@@ -12,7 +12,7 @@ public class WebResourceConfig implements WebMvcConfigurer {
 
     private final String uploadDir;
 
-    public WebResourceConfig(@Value("${app.upload-dir:../frontend/public/uploads}") String uploadDir) {
+    public WebResourceConfig(@Value("${app.upload-dir:../uploads}") String uploadDir) {
         this.uploadDir = uploadDir;
     }
 

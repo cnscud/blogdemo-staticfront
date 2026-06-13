@@ -3,17 +3,13 @@ backend/src/main/resources/db.properties
 
 # Build outputs and caches
 backend/target/
-frontend/.next/
-frontend/node_modules/
-frontend/tsconfig.tsbuildinfo
 frontend-static/node_modules/
 frontend-static/dist/
 __pycache__/
 .pytest_cache/
 
 # Runtime-generated assets
-frontend/public/uploads/
-backend/frontend/
+uploads/
 scripts/admin-login-check.png
 
 # Local IDE / OS files

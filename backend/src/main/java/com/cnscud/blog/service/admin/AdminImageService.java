@@ -21,7 +21,7 @@ public class AdminImageService {
     private static final DateTimeFormatter FORMATTER = DateTimeFormatter.ofPattern("yyyyMMddHHmmss");
     private final Path uploadDir;
 
-    public AdminImageService(@Value("${app.upload-dir:../frontend/public/uploads}") String uploadDir) {
+    public AdminImageService(@Value("${app.upload-dir:../uploads}") String uploadDir) {
         this.uploadDir = Paths.get(uploadDir).toAbsolutePath().normalize();
     }
 

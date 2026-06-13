@@ -59,8 +59,9 @@
 
 ```text
 backend/                 Spring Boot 后端
-frontend/                历史 Next.js 前端（保留作参考）
 frontend-static/         当前静态前端工程（主开发目标）
+uploads/                 本地上传资源目录
+
 deploy/nginx/            nginx 配置草稿
 .planning/               规划文档与阶段记录
 scripts/                 临时脚本 / 辅助文件
@@ -70,7 +71,7 @@ talk/                    原始需求草稿
 ### 目录说明
 
 - `frontend-static/`：当前前端主工程，后续功能开发优先在此进行
-- `frontend/`：旧前端代码，保留用于参考，不建议继续作为主运行入口
+- `uploads/`：后端默认上传目录，对外通过 `/uploads/**` 暴露
 - `backend/`：后端 API、鉴权、内容管理逻辑
 - `deploy/nginx/`：静态部署与 `/api/*` 代理的配置基础
 
@@ -281,7 +282,7 @@ mvn -f backend/pom.xml test
 
 ## 迁移说明
 
-当前仓库保留了旧的 `frontend/`（Next.js）目录，但当前推荐的开发和部署方向已经切到：
+当前仓库当前推荐的开发和部署方向已经切到：
 
 - `frontend-static/`
 
