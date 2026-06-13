@@ -1,6 +1,10 @@
 import { createBrowserRouter } from 'react-router-dom';
 import { AboutPage } from '../pages/AboutPage';
+import { AdminCategoriesPage } from '../pages/AdminCategoriesPage';
+import { AdminImagesPage } from '../pages/AdminImagesPage';
+import { AdminLinksPage } from '../pages/AdminLinksPage';
 import { AdminLoginPage } from '../pages/AdminLoginPage';
+import { AdminPostEditorPage } from '../pages/AdminPostEditorPage';
 import { AdminPostsPage } from '../pages/AdminPostsPage';
 import { AdminSettingsPage } from '../pages/AdminSettingsPage';
 import { ArchivePage } from '../pages/ArchivePage';
@@ -39,23 +43,23 @@ export const router = createBrowserRouter([
   },
   {
     path: '/admin/posts/new',
-    element: <AdminPostsPage />,
+    element: <AdminPostEditorPage mode="create" />,
   },
   {
     path: '/admin/posts/:id',
-    element: <AdminPostsPage />,
+    element: <AdminPostEditorPage mode="edit" />,
   },
   {
     path: '/admin/categories',
-    element: <AdminPostsPage />,
+    element: <AdminCategoriesPage />,
   },
   {
     path: '/admin/images',
-    element: <AdminPostsPage />,
+    element: <AdminImagesPage />,
   },
   {
     path: '/admin/links',
-    element: <AdminPostsPage />,
+    element: <AdminLinksPage />,
   },
   {
     path: '/admin/settings',

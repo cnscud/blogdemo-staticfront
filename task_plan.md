@@ -76,17 +76,19 @@
 - **状态：** complete
 
 ### 阶段 12：第三阶段管理端迁移（分类 / 自定义链接 / 图片资源）
-- [ ] 迁移 `/admin/categories`
-- [ ] 迁移 `/admin/links`
-- [ ] 迁移 `/admin/images`
-- [ ] 完成构建与浏览器验证
-- **状态：** in_progress
+- [x] 迁移 `/admin/categories`
+- [x] 迁移 `/admin/links`
+- [x] 迁移 `/admin/images`
+- [x] 修复 `/uploads/**` 图片 404 问题
+- [x] 完成构建与浏览器验证
+- **状态：** complete
 
 ### 阶段 13：第三阶段管理端迁移（编辑器 / 上传链路）
-- [ ] 迁移文章新建/编辑页
-- [ ] 接通 Cherry 编辑器与图片上传链路
-- [ ] 完成构建、自检与关键链路验证
-- **状态：** pending
+- [x] 迁移文章新建/编辑页
+- [x] 接通 Cherry 编辑器与图片上传链路
+- [x] 验证文章新建保存链路并完成回滚恢复
+- [x] 完成构建、自检与关键链路验证
+- **状态：** complete
 
 ## 当前阶段
 阶段 12
@@ -107,6 +109,8 @@
 |------|---------|---------|
 | `npm install` 通过腾讯镜像拉取 `@types/react` 返回 404 | 1 | 不重复相同安装命令，改为使用官方 npm registry 继续安装 |
 | 构建 admin 登录链路时 `logout` 未在静态前端 auth API 中导出 | 1 | 补齐 `frontend-static/src/lib/api/auth.ts` 的 `logout()` 导出后重新构建 |
+| `npm run build` 误在项目根目录执行，导致找不到 `package.json` | 1 | 切换到 `frontend-static/` 目录后重新执行构建 |
+| `git add` 在 `frontend-static/` 子目录执行，导致项目根路径的文件匹配失败 | 1 | 切回项目根目录后重新执行 `git add` |
 
 ## 备注
 - 迁移类型本质上是“运行时模型变化”，风险高于普通 UI 调整。
